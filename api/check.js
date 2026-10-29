@@ -2,7 +2,10 @@ import * as cheerio from "cheerio";
 import { Redis } from "@upstash/redis";
 import { PRODUCTS } from "../products.js";
 
-const redis = Redis.fromEnv();
+const redis = new Redis({
+  url: process.env.KV_REST_API_URL,
+  token: process.env.KV_REST_API_TOKEN,
+});
 
 const HEADERS = {
   "User-Agent":
