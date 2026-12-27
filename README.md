@@ -15,20 +15,25 @@ GPU prices change often. Instead of checking product pages by hand, gpu_takip ai
 - RTX 5070
 - RTX 5070 Ti
 
-## Getting started
+## How it works
 
-Requires [Node.js](https://nodejs.org).
+A serverless function reads Amazon Türkiye offer listings (including used and Warehouse offers) for the products in `products.js`. When an offer is at or below the target price, it sends a Telegram message. Upstash Redis prevents repeat alerts for 24 hours.
 
-```bash
-git clone https://github.com/ustapsklg/gpu_takip.git
-cd gpu_takip
-npm install
-node index.js
-```
+## Setup
 
-## Configuration
+1. Fork the repository and deploy it to [Vercel](https://vercel.com).
+2. Set these environment variables:
 
-Set the target price for each model in the configuration before running.
+| Variable | Purpose |
+| --- | --- |
+| `KV_REST_API_URL` | Upstash Redis REST URL |
+| `KV_REST_API_TOKEN` | Upstash Redis REST token |
+| `TELEGRAM_BOT_TOKEN` | Telegram bot token |
+| `TELEGRAM_CHAT_ID` | Chat that receives alerts |
+| `CRON_SECRET` | Protects the endpoint |
+
+3. In `products.js`, set `name`, `asin` and `target` for each product.
+4. Schedule a cron job that calls the function with the header `Authorization: Bearer <CRON_SECRET>`.
 
 ## Disclaimer
 
